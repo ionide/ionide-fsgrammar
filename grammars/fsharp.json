@@ -53,6 +53,9 @@
             "include": "#strp_inlined"
         },
         {
+            "include": "#type_hint_generic"
+        },
+        {
             "include": "#keywords"
         },
         {
@@ -132,6 +135,9 @@
                     "include": "#double_tick"
                 },
                 {
+                    "include": "#type_hint_generic"
+                },
+                {
                     "include": "#keywords"
                 },
                 {
@@ -151,6 +157,52 @@
                 },
                 {
                     "include": "#text"
+                }
+            ]
+        },
+        "type_hint_generic": {
+            "begin": "(?<!\\w)(?!typeof\\b|typedefof\\b|enum\\b|new\\b|match\\b|in\\b|of\\b|not\\b|and\\b|or\\b|as\\b|when\\b)([[:alpha:]][[:alpha:]0-9'`^._]*)(<)(?=[[:alpha:]0-9'`^._<> |]*>)",
+            "end": "(?<=>)",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.name.type.fsharp"
+                },
+                "2": {
+                    "name": "keyword.symbol.fsharp"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#nullness_type_hint"
+                },
+                {
+                    "include": "#type_hint_generic"
+                },
+                {
+                    "match": "([[:alpha:]0-9'`^._]+)",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.type.fsharp"
+                        }
+                    }
+                },
+                {
+                    "include": "#keywords"
+                }
+            ]
+        },
+        "nullness_type_hint": {
+            "patterns": [
+                {
+                    "match": "(\\|)\\s*(null)",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.type.fsharp"
+                        },
+                        "2": {
+                            "name": "entity.name.type.fsharp"
+                        }
+                    }
                 }
             ]
         },
@@ -275,6 +327,9 @@
                                     "name": "entity.name.type.fsharp"
                                 }
                             }
+                        },
+                        {
+                            "include": "#nullness_type_hint"
                         },
                         {
                             "include": "#tuple_signature"
@@ -797,7 +852,7 @@
                     ]
                 },
                 {
-                    "match": "(:)\\s*([?[:alpha:]0-9'`^._ ]+)(\\|\\s*(null))?",
+                    "match": "(:)\\s*([?[:alpha:]0-9'`^._ ]+)((\\|)\\s*(null))?",
                     "captures": {
                         "1": {
                             "name": "keyword.symbol.fsharp"
@@ -806,9 +861,13 @@
                             "name": "entity.name.type.fsharp"
                         },
                         "4": {
+                            "name": "keyword.symbol.fsharp"
+                        },
+                        "5": {
                             "name": "entity.name.type.fsharp"
                         }
                     }
+
                 },
                 {
                     "match": "(->)\\s*(\\()?\\s*([?[:alpha:]0-9'`^._ ]+)*",
@@ -1515,7 +1574,7 @@
                     "match": "(\\(|\\))"
                 },
                 {
-                    "match": "(\\?{0,1})([[:alpha:]0-9'`^._]+|``[[:alpha:]0-9'`^:,._ ]+``)\\s*(:{0,1})(\\s*([?[:alpha:]0-9'`<>._ ]+)){0,1}(\\|\\s*(null))?",
+                    "match": "(\\?{0,1})([[:alpha:]0-9'`^._]+|``[[:alpha:]0-9'`^:,._ ]+``)\\s*(:{0,1})(\\s*([?[:alpha:]0-9'`<>._ ]+)){0,1}((\\|)\\s*(null))?",
                     "captures": {
                         "1": {
                             "name": "keyword.symbol.fsharp"
@@ -1530,6 +1589,9 @@
                             "name": "entity.name.type.fsharp"
                         },
                         "7": {
+                            "name": "keyword.symbol.fsharp"
+                        },
+                        "8": {
                             "name": "entity.name.type.fsharp"
                         }
                     }
