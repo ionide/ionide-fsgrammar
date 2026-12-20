@@ -240,3 +240,10 @@ let baz
     let x = 1
     let y = System.Collections.Generic.List<string>()
     ()
+
+type OperatorMembers =
+    /// Map less-than over two values.
+    static member (<.) (left : int, right : int) : bool = left < right // int * int -> bool
+
+    /// Map logical and over two values.
+    static member (&&.) (left : bool, right : bool) : bool = left && right // bool * bool -> bool
