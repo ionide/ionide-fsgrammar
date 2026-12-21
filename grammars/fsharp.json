@@ -874,8 +874,8 @@
                 {
                     "begin": "(<+(?![[:space:]]*\\)))",
                     "beginComment": "The group (?![[:space:]]*\\) is for protection against overload operator. static member (<)",
-                    "end": "((?<!:)>|\\))",
-                    "endComment": "The group (?<!:) prevent us from stopping on :> when using SRTP synthax",
+                    "end": "([.?]*((?<!:)>|\\)))",
+                    "endComment": "The group (?<!:) prevent us from stopping on :> when using SRTP synthax. The leading [.?]* makes the end also match the dot in an operator like static member (<.) so the closing paren is not consumed by a symbol pattern and this scope does not leak into following lines",
                     "beginCaptures": {
                         "1": {
                             "name": "keyword.symbol.fsharp"
