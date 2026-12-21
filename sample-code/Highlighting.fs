@@ -106,3 +106,25 @@ let grouped (people: (string * int) list) =
         groupBy age into g
         select (g.Key, Seq.length g)
     }
+
+let rec first x = get x
+and get x = x + 1
+
+let rec Foo(x) = Bar(x)
+and Bar(x) = x + 1
+
+let distance (* in meters *) = 1
+let convert (* in meters *) (x: int) = x * 100
+
+let projected =
+    query {
+        for x in [ 1 ] do
+        select {| Label = "hi"; Count = 42 |}
+    }
+
+let delimiters = query { for x in [ 1 ] do select {| Text = "|}" |} }
+let afterQuery = 42
+
+type First() = class end
+and Second(y: string) = member _.Y = y
+and Third private (x: int) = member _.X = x
