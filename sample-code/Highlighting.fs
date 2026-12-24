@@ -128,3 +128,6 @@ let afterQuery = 42
 type First() = class end
 and Second(y: string) = member _.Y = y
 and Third private (x: int) = member _.X = x
+
+let (=>) (key: (*name*)string) (value: (*count*)int) = key, value
+let weighted (pair: int * (*weight*)float) = pair
