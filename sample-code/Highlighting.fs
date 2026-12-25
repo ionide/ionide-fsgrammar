@@ -131,3 +131,4 @@ and Third private (x: int) = member _.X = x
 
 let (=>) (key: (*name*)string) (value: (*count*)int) = key, value
 let weighted (pair: int * (*weight*)float) = pair
+let fallback = Unchecked.defaultof<int (* zero *)>
